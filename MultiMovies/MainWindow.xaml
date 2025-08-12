@@ -10,6 +10,13 @@
         Title="MainWindow" Height="450" Width="800">
 
     <Grid>
-        <v:M3U8Player />
+        <!--<v:M3U8Player />-->
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        
+        
     </Grid>
 </Window>
