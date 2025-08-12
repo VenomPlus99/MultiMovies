@@ -54,8 +54,8 @@ namespace MultiMovies.Lib
         public string poster_path { get; set; }
         public string release_date { get; set; }
         public bool video { get; set; }
-        public bool vote_average { get; set; }
-        public bool vote_count { get; set; }
+        public double vote_average { get; set; }
+        public double vote_count { get; set; }
     }
 
     public class TMDBEmbedMovieResult

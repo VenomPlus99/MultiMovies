@@ -7,7 +7,11 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/ViewList/Views.xaml" />
+                <ResourceDictionary Source="/Lib/Themes/Dark.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <Style TargetType="ScrollBar" BasedOn="{StaticResource DarkScrollBar}" />
         </ResourceDictionary>
     </Application.Resources>
+
 </Application>
