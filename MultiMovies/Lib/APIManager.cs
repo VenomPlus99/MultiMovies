@@ -27,9 +27,11 @@ namespace MultiMovies.Lib
 
         HttpClient client;
 
-        private string embedMovieBaseURL = "http://y488g8gggw8ooc84k4gk0kwo.158.220.110.26.sslip.io";
-        private string m3u8ServerBaseURL = "http://yk88w0040o44g0wcckgw0sgk.158.220.110.26.sslip.io";
-        //private string m3u8ServerBaseURL = "http://127.0.0.1:8080";
+        //private string embedMovieBaseURL = "http://y488g8gggw8ooc84k4gk0kwo.158.220.110.26.sslip.io";
+        private string embedMovieBaseURL = "http://localhost:3500";
+
+        //private string m3u8ServerBaseURL = "";
+        private string m3u8ServerBaseURL = "http://127.0.0.1:8080";
 
         public APIManager()
         {
@@ -39,7 +41,7 @@ namespace MultiMovies.Lib
 
         public string UseM3U8Proxy(string episodeM3U8Url)
         {
-            return $"{m3u8ServerBaseURL}/proxy?url={episodeM3U8Url}";
+            return $"{m3u8ServerBaseURL}/?url={episodeM3U8Url}";
         }
 
         public async Task<TMDBSearchResult[]> GetPopular(string id, int page = 1)

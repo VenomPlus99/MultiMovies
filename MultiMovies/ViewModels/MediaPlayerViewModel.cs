@@ -44,6 +44,18 @@ namespace MultiMovies.ViewModels
 
             _libVLC = new LibVLC();
             _mediaplayer = new MediaPlayer(_libVLC);
+            test();
+        }
+
+        async void test()
+        {
+            var spongebob = await APIManager.Instance.SearchMovies("sponge bob");
+            //var spongeBobDetails = await APIManager.Instance.GetMovieDetails(spongebob[0].id);
+            var episodes = await APIManager.Instance.GetStreamingUrls(spongebob[0].id);
+            var firstEpisode = episodes.sources.Find(e=>e.server=="megacloud");
+            var url = APIManager.Instance.UseM3U8Proxy(firstEpisode.url);
+           
+            PlayStream(url);
         }
 
         void PlayStream(string url)

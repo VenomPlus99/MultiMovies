@@ -9,7 +9,7 @@
         xmlns:vm="clr-namespace:MultiMovies.ViewModels"
         Title="MainWindow" Height="450" Width="800">
 
-    <Grid>
-        <v:M3U8Player />
+    <Grid Background="{DynamicResource BackgroundBase100}">
+        
     </Grid>
 </Window>
