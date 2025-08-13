@@ -1,4 +1,5 @@
-﻿using MultiMovies.ViewModels;
+﻿using MultiMovies.Lib;
+using MultiMovies.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,6 +32,15 @@ namespace MultiMovies.Views
             await vm.PerformSearch(query);
 
             this.NavigationService.Navigate(new SearchPage());
+        }
+
+        private void Movie_Click(object sender, RoutedEventArgs e)
+        {
+            var btn = sender as Button;
+            var movie = btn.DataContext as TMDBSearchResult;
+
+            var watchPage = new WatchPage(movie);
+            this.NavigationService.Navigate(watchPage);
         }
     }
 }

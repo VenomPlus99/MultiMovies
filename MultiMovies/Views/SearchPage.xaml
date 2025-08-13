@@ -38,11 +38,12 @@
         <StackPanel HorizontalAlignment="Center"
                     Orientation="Horizontal"
                     Grid.Column="1">
-            <TextBlock Text="Search results for "
+            <TextBlock Text="Search results for: "
                        Foreground="{DynamicResource TextPrimary}"
                        FontSize="25"/>
             <TextBlock Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}"
                        Foreground="LightGreen"
+                       TextWrapping="Wrap"
                        FontSize="25"/>
         </StackPanel>
 
@@ -61,7 +62,9 @@
                                 Background="Transparent"
                                 Cursor="Hand"
                                 Style="{DynamicResource NormalButton}"
-                                VerticalAlignment="Top">
+                                VerticalAlignment="Top"
+                                Command="{Binding DataContext.MovieClickCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                CommandParameter="{Binding}">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="*" />

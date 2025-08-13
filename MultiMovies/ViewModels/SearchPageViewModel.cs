@@ -49,7 +49,6 @@ namespace MultiMovies.ViewModels
 
         public SearchPageViewModel()
         {
-
             _instance = this;
         }
 

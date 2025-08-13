@@ -1,4 +1,6 @@
-﻿using System;
+﻿using MultiMovies.Lib;
+using MultiMovies.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,14 +17,12 @@ using System.Windows.Shapes;
 
 namespace MultiMovies.Views
 {
-    /// <summary>
-    /// Interaction logic for WatchPage.xaml
-    /// </summary>
     public partial class WatchPage : Page
     {
-        public WatchPage()
+        public WatchPage(TMDBSearchResult movie)
         {
             InitializeComponent();
+            DataContext = WatchPageViewModel.Instance;
         }
     }
 }
