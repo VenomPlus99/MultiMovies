@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MultiMovies.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,14 +16,21 @@ using System.Windows.Shapes;
 
 namespace MultiMovies.Views
 {
-    /// <summary>
-    /// Interaction logic for SearchPage.xaml
-    /// </summary>
     public partial class SearchPage : Page
     {
         public SearchPage()
         {
             InitializeComponent();
+            DataContext = SearchPageViewModel.Instance;
+        }
+
+        private async void Search_Click(object sender, RoutedEventArgs e)
+        {
+            string query = SearchBox.Text;
+            var vm = SearchPageViewModel.Instance;
+            await vm.PerformSearch(query);
+
+            this.NavigationService.Navigate(new SearchPage());
         }
     }
 }
