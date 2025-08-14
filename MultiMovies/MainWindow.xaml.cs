@@ -1,7 +1,9 @@
 ﻿using LibVLCSharp.Shared;
+using MultiMovies.Lib;
+using MultiMovies.ViewModels;
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,7 +15,6 @@ using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using MultiMovies.Lib;
 
 namespace MultiMovies
 {
@@ -25,6 +26,7 @@ namespace MultiMovies
         public MainWindow()
         {
             InitializeComponent();
+            //DataContext = new Test();
         }
     }
 }
